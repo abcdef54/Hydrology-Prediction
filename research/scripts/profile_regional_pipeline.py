@@ -19,6 +19,8 @@ def main():
     cli.add_argument('--output', type=Path, required=True)
     cli.add_argument('--steps', type=int, default=40)
     options = cli.parse_args()
+    if options.steps < 1:
+        cli.error('--steps must be positive')
     options.output.mkdir(parents=True, exist_ok=False)
     job = json.loads(options.manifest.read_text())['jobs'][-1]
     arguments = job['args'][3:]

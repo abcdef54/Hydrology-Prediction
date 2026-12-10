@@ -36,6 +36,11 @@ class ReservoirFeatures(unittest.TestCase):
         self.assertAlmostEqual(self.v('2026-01-01 08:00', 'qdi_d6'), np.log1p(200) - np.log1p(100))
         self.assertEqual(self.v('2026-01-01 00:00', 'missing_frac'), 1.)
 
+    def test_facility_without_records_is_all_missing(self):
+        f = reservoir_features(self.ops, self.idx, {'r': 'absent'}, ['qdi'], change_hours=(6,))
+        self.assertTrue(f[['res_r_qdi', 'res_r_qdi_d6', 'res_r_age_h']].isna().all().all())
+        self.assertTrue((f['res_r_missing_frac'] == 1.).all())
+
     def test_station_obs_surge(self):
         idx = pd.date_range('2026-01-01', periods=24 * 20, freq='h', tz='UTC')
         t = np.arange(len(idx))

@@ -1,8 +1,9 @@
 """Focused sync tests: source recovery/pagination and rollback-only PostgreSQL checks."""
 
+import os
 from datetime import datetime, timedelta, timezone
 from threading import Event
-from unittest import TestCase, main
+from unittest import SkipTest, TestCase, main
 from unittest.mock import MagicMock, patch
 from pathlib import Path
 
@@ -146,6 +147,8 @@ class SyncDatabaseTests(TestCase):
     @classmethod
     def setUpClass(cls):
         load_dotenv(PROJECT_ROOT / ".env", override=False)
+        if not os.environ.get('DATABASE_URL'):
+            raise SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         cls.engine = build_engine()
 
     @classmethod

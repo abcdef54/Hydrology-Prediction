@@ -1,9 +1,11 @@
 """PostgreSQL constraints for forecasts; every test rolls back its inserted rows."""
 
+import os
 from datetime import datetime, timedelta, timezone
 import unittest
 from uuid import uuid4
 
+from dotenv import load_dotenv
 import sqlalchemy as sa
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -15,6 +17,9 @@ from src.backend.db.session import build_engine
 class ForecastSchemaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        load_dotenv()
+        if not os.environ.get('DATABASE_URL'):
+            raise unittest.SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         cls.engine = build_engine()
 
     @classmethod

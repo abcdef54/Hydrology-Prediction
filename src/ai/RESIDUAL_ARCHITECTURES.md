@@ -219,7 +219,9 @@ temporary directory and run with `python -m unittest src.ai.tests.test_transform
 
 Regional station-conditioned training accepts `--change-loss baseline|station-balanced|event-weighted|asymmetric|combined`.
 Baseline remains the default. New modes require zero tail/correction penalties; they preserve model/scaler/checkpoint formats.
-See [research, equations, metrics and full commands](../../reports/model_training/extreme_change_audit_20261028/README.md).
+See the local research notes at
+`reports/model_training/extreme_change_audit_20261028/README.md` (not included
+in this repository) for equations, metrics and full commands.
 No real-data effectiveness claim is made; only synthetic smoke/regression tests were run for this change.
 
 Validation prints pooled MAE alongside RMSE, in physical mm. MLflow records

@@ -424,7 +424,10 @@ def validate_args(args: argparse.Namespace) -> None:
             parser.error(f'{len(args.target_horizons)} target horizons require {len(args.target_horizons)} horizon weights; use --lstm-horizon-weights '+ ' '.join(['1']*len(args.target_horizons)))
         if args.num_rain_station is not None:
             parser.error('Select explicit shared rain stations for regional training')
-        regional_manifest = json.loads((args.dataset_dir/'manifest.json').read_text())
+        manifest_path = args.dataset_dir/'manifest.json' if args.dataset_dir is not None else None
+        if manifest_path is None or not manifest_path.is_file():
+            parser.error(f'Regional dataset manifest not found: {manifest_path}')
+        regional_manifest = json.loads(manifest_path.read_text())
         resolution = regional_manifest.get('resolution_minutes', 60)
         expected_horizon = {60: '1h', 30: '30min'}.get(resolution)
         if expected_horizon is None or args.horizon != expected_horizon:

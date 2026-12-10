@@ -12,7 +12,8 @@ especially at +12/+24 hours during rapid rises and falls.
 ## Current best model — regional ResidualGRULateFusion
 
 The best model so far is a **ResidualGRULateFusion** (`gru-late-fusion`)
-regional checkpoint in [model/selected/gru_high_precision/](model/selected/gru_high_precision/).
+regional checkpoint in a local `model/selected/gru_high_precision/` directory
+(not included in this repository).
 
 - **11 stations**, including Dã Viên, Thuận An, Tư Hiền, Tứ Phú, Ngã Ba Sình,
   Sông Ô Lâu, Phú Xuân and An Cựu. Trained on the fixed regional pool
@@ -141,8 +142,8 @@ supply observations or appear in the monitoring interface.
 │   └── hue_regional_*                    # Fixed regional pools (11-station experiments)
 ├── model/
 │   ├── *.pt + *_preprocessing.joblib     # Registered serving checkpoints (Dã Viên)
-│   ├── selected/gru_high_precision/      # Current best: regional GRU late-fusion candidate
-│   ├── selected/                         # Other selected regional candidates
+│   ├── selected/gru_high_precision/      # Current best candidate (local only, not in this repo)
+│   ├── selected/                         # Other selected regional candidates (local only)
 │   └── experiments/                      # Local experiment checkpoints (not served)
 ├── docker/                               # Nginx, automatic startup and GPU override
 ├── Dockerfile                            # Backend/frontend targets; Python installs use uv

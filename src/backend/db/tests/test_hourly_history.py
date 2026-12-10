@@ -1,10 +1,12 @@
 """PostgreSQL query checks using only transaction-scoped temporary tables."""
 
+import os
 from datetime import datetime, timedelta, timezone
-from unittest import TestCase, main
+from unittest import SkipTest, TestCase, main
 from unittest.mock import MagicMock
 
 from fastapi.testclient import TestClient
+from dotenv import load_dotenv
 import sqlalchemy as sa
 
 from src.backend.cache.latest import LatestObservationCache
@@ -17,6 +19,9 @@ from src.backend.security.rate_limit import RequestRateLimiter
 
 class HourlyHistoryPostgresTests(TestCase):
     def setUp(self):
+        load_dotenv()
+        if not os.environ.get('DATABASE_URL'):
+            raise SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         engine = build_engine()
         self.addCleanup(engine.dispose)
         connection = engine.connect().execution_options(
