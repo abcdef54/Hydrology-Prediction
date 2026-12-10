@@ -2,10 +2,12 @@
 
 from contextlib import contextmanager
 from dataclasses import replace
+import os
 from datetime import timedelta
 from types import SimpleNamespace
-from unittest import TestCase, main
+from unittest import SkipTest, TestCase, main
 
+from dotenv import load_dotenv
 import sqlalchemy as sa
 
 from src.backend.db.models import ForecastPoint
@@ -17,6 +19,9 @@ from src.backend.prediction.tests.test_persistence import persistence_example
 class ForecastPersistenceTests(TestCase):
     @classmethod
     def setUpClass(cls):
+        load_dotenv()
+        if not os.environ.get('DATABASE_URL'):
+            raise SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         cls.engine = build_engine()
 
     @classmethod

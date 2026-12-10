@@ -260,7 +260,7 @@ class ChangeExperimentTests(unittest.TestCase):
     def test_cli_builds_diagnostic_station_heads_without_training(self):
         from src.ai.train import parser,validate_args,build_sequence_trainer
         with tempfile.TemporaryDirectory() as tmp:
-            (Path(tmp)/'samples.parquet').touch()
+            (Path(tmp)/'samples.parquet').touch();(Path(tmp)/'manifest.json').write_text('{"resolution_minutes": 60}')
             data=FakeRegional();validation=FakeRegional('validation')
             data.view.mapping=data.regional_metadata['station_mapping']
             data.view.normalizers=data.regional_metadata['normalizers']
@@ -394,7 +394,7 @@ class ChangeExperimentTests(unittest.TestCase):
             with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):
                 validate_args(parser.parse_args(basic+extra))
         with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp);(p/'samples.parquet').touch()
+            p=Path(tmp);(p/'samples.parquet').touch();(p/'manifest.json').write_text('{"resolution_minutes": 60}')
             args=parser.parse_args(basic+['--dataset-dir',tmp,'--change-loss','station-balanced',
                                          '--change-event-weight','2'])
             with self.assertWarnsRegex(UserWarning,'ignores event/under'):

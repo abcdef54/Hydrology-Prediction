@@ -257,8 +257,11 @@ class ResidualArchitectureTests(unittest.TestCase):
 
     def test_station_mlp_width_cli_validation(self):
         from src.ai.train import parser, validate_args
-        base = ['--train-method', 'gru-late-fusion', '--horizon', '1h', '--mlflow-ex-name', 'test']
-        with patch('src.ai.train.is_regional_dataset', return_value=True):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp)/'samples.parquet').touch()
+            (Path(tmp)/'manifest.json').write_text('{"resolution_minutes": 60}')
+            base = ['--train-method', 'gru-late-fusion', '--horizon', '1h', '--mlflow-ex-name', 'test',
+                    '--dataset-dir', tmp]
             args = parser.parse_args(base + ['--head-mode', 'station-mlp', '--station-mlp-hidden-size', '64'])
             validate_args(args)
             self.assertEqual(args.station_mlp_hidden_size, 64)

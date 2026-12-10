@@ -19,3 +19,7 @@ more_itertools
 mlflow
 optuna>=4.5,<5
 git+https://github.com/google-research/flood-forecasting.git@08938e59a53c085c71e513b024f114d44bc6c0e1
+scipy>=1.14
+SQLAlchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2

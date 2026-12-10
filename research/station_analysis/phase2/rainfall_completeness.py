@@ -18,7 +18,6 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 
 from research.station_analysis.config import ROOT, write_json
 from research.station_analysis.phase2.config import load_config

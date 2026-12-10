@@ -1,6 +1,7 @@
 """Rollback-only tests for operational revisions, deletion and source-ID identity."""
 
-from unittest import TestCase
+import os
+from unittest import SkipTest, TestCase
 from dotenv import load_dotenv
 import sqlalchemy as sa
 from src.backend.db.models import Facility, FacilityOperation
@@ -14,6 +15,8 @@ class FacilityDatabaseTests(TestCase):
     @classmethod
     def setUpClass(cls):
         load_dotenv()
+        if not os.environ.get('DATABASE_URL'):
+            raise SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         cls.engine = build_engine()
 
     @classmethod

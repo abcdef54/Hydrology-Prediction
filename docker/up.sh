@@ -26,10 +26,12 @@ if docker run --rm --gpus 'device=0' --entrypoint nvidia-smi \
         'from src.backend.prediction.device import resolve_prediction_device; raise SystemExit(0 if resolve_prediction_device() == "cuda" else 1)' \
         >"$PROBE_LOG" 2>&1; then
         echo "Docker CUDA probe passed; starting backend with GPU access."
+        rm -f "$PROBE_LOG"
         exec "${GPU_COMPOSE[@]}" up -d "$@"
     fi
 fi
 
 echo "Docker GPU unavailable; starting with CPU inference. Probe details:"
 cat "$PROBE_LOG"
+rm -f "$PROBE_LOG"
 exec "${COMPOSE[@]}" up -d "$@"

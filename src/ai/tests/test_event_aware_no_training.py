@@ -106,7 +106,7 @@ class EventAwareNoTrainingTests(unittest.TestCase):
     def test_variant_flags_parse_without_running_trainer(self):
         from src.ai.train import parser, validate_args
         with tempfile.TemporaryDirectory() as tmp:
-            (Path(tmp)/'samples.parquet').touch()
+            (Path(tmp)/'samples.parquet').touch();(Path(tmp)/'manifest.json').write_text('{"resolution_minutes": 60}')
             common=['--dataset-dir',tmp,'--train-method','transformer-late-fusion','--horizon','1h',
                     '--mlflow-ex-name','synthetic','--head-mode','station-mlp',
                     '--change-loss','station-balanced','--change-event-weight','0','--change-under-weight','0']

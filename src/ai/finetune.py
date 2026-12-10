@@ -30,7 +30,7 @@ def init_from_checkpoint(model, checkpoint, feature_columns, target_horizons):
     if missing:
         raise ValueError(f'Source checkpoint has no output for horizons {missing} (has {src_h})')
     rows = torch.tensor([src_h.index(h) for h in target_horizons])
-    state = torch.load(checkpoint, map_location='cpu')
+    state = torch.load(checkpoint, map_location='cpu', weights_only=True)
     new = model.state_dict()
     copied, sliced = [], []
     for name, value in new.items():

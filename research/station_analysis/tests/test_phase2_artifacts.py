@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -90,7 +91,7 @@ class Phase2ArtifactTests(unittest.TestCase):
                 load_config(self.default,overrides)
 
     def test_unreviewed_stage4_cannot_execute(self):
-        result=subprocess.run(['.venv/bin/python','-m','research.station_analysis.phase2.pipeline',
+        result=subprocess.run([sys.executable,'-m','research.station_analysis.phase2.pipeline',
                                '--stage','features'],capture_output=True,text=True)
         self.assertNotEqual(result.returncode,0)
         self.assertIn('requires review',result.stderr)

@@ -330,18 +330,26 @@ def reservoir_features(ops, index, facilities, columns=('qdi',), change_hours=(6
 
         def pick(times):
             k = np.searchsorted(av, times, side='right') - 1
-            j = np.where(k >= 0, best[np.clip(k, 0, None)], -1)
-            return j
+            if not len(best):       # facility with no records at all: every channel stays missing
+                return np.full(len(times), -1)
+            return np.where(k >= 0, best[np.clip(k, 0, None)], -1)
+
+        def values_at(v, j):
+            if not len(v):
+                return np.full(len(j), np.nan)
+            return np.where(j >= 0, v[np.clip(j, 0, None)], np.nan)
+
         j_now = pick(t64)
         block = {}
         for col in columns:
             v = np.log1p(np.clip(g[col].to_numpy(float), 0, None))
-            now = np.where(j_now >= 0, v[np.clip(j_now, 0, None)], np.nan)
+            now = values_at(v, j_now)
             block[f'res_{name}_{col}'] = now
             for k in change_hours:
                 j_k = pick(t64 - np.timedelta64(k, 'h'))
-                block[f'res_{name}_{col}_d{k}'] = now - np.where(j_k >= 0, v[np.clip(j_k, 0, None)], np.nan)
-        block[f'res_{name}_age_h'] = np.where(j_now >= 0, (t64 - ob[np.clip(j_now, 0, None)]) / np.timedelta64(1, 'h'), np.nan)
+                block[f'res_{name}_{col}_d{k}'] = now - values_at(v, j_k)
+        block[f'res_{name}_age_h'] = (np.where(j_now >= 0, (t64 - ob[np.clip(j_now, 0, None)]) / np.timedelta64(1, 'h'), np.nan)
+                                      if len(ob) else np.full(len(j_now), np.nan))
         block = pd.DataFrame(block, index=index)
         block[f'res_{name}_missing_frac'] = block.isna().any(axis=1).astype(float)
         out.update(block)

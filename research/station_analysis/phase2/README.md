@@ -1,6 +1,7 @@
 # Phase 2 Hydrological EDA
 
-This package implements the master plan in [EDA2.md](../../../EDA2.md) as an
+This package implements the local master plan `EDA2.md` (not included in this
+repository) as an
 extension of the existing [station analysis pipeline](../README.md). It remains
 research code. The application, training pipeline, original datasets, source
 observations and Phase 1 outputs are not modified.

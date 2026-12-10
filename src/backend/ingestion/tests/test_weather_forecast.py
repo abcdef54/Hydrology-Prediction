@@ -1,4 +1,5 @@
 """Forecast contracts and rollback-only PostgreSQL vintage tests."""
+import os
 from datetime import datetime, timedelta, timezone
 import unittest
 import pandas as pd
@@ -45,6 +46,8 @@ class DatabaseTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         load_dotenv()
+        if not os.environ.get('DATABASE_URL'):
+            raise unittest.SkipTest('Set DATABASE_URL to run PostgreSQL integration tests.')
         cls.engine = build_engine()
     @classmethod
     def tearDownClass(cls): cls.engine.dispose()
